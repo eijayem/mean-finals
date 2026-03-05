@@ -1,0 +1,86 @@
+<div class="page-wrapper">
+    <div class="inventory-container">
+        <header class="main-header text-center">
+            <h1 class="main-title">Book Management</h1>
+            <p class="subtitle">Curate and manage your literary collection with ease</p>
+        </header>
+
+        <div class="form-section shadow-sm">
+            <input type="hidden" id="bookId">
+
+            <div class="field-row">
+                <label class="input-label">Book Title</label>
+                <input id="newBook" class="form-control custom-input" placeholder="Enter title">
+            </div>
+
+            <div class="field-row">
+                <label class="input-label">Author</label>
+                <input id="newAuthor" class="form-control custom-input" placeholder="Enter author">
+            </div>
+
+            <div class="field-row">
+                <label class="input-label">Year</label>
+                <input id="newYear" class="form-control custom-input" placeholder="YYYY">
+            </div>
+
+            <div class="field-row">
+                <label class="input-label">Price</label>
+                <div class="valuation-wrapper">
+                    <span class="currency-prefix">₱</span>
+                    <input id="newPrice" class="form-control custom-input price-box" placeholder="0.00">
+                </div>
+            </div>
+
+            <div class="field-row align-items-start">
+                <label class="input-label pt-2">Description</label>
+                <textarea id="newDesc"
+                          class="form-control custom-input resizable-textarea"
+                          rows="3"
+                          placeholder="Description"></textarea>
+            </div>
+
+            <div class="button-row">
+                <button class="btn btn-clear-fields" (click)="clearForm()">Clear</button>
+                <button class="btn btn-save-record" (click)="saveBook()">Save Book</button>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <div class="search-label">
+                <span class="search-icon">🔍</span>
+                <span>SEARCH THE COLLECTION</span>
+            </div>
+            <input type="text" class="form-control search-input"
+                   [(ngModel)]="searchText" (input)="refreshBooks()"
+                   placeholder="Search by title...">
+        </div>
+
+        <div class="list-container">
+            @for (book of books; track book.id) {
+            <div class="book-card shadow-sm">
+                <div class="book-info">
+                    <h4 class="book-title-display">{{ book.title }}</h4>
+                    <div class="book-metadata">
+                        <span class="meta-year">({{ book.year }})</span>
+                        <span class="meta-divider">•</span>
+                        <span class="meta-author">By {{ book.author }}</span>
+                        <span class="meta-divider">•</span>
+                        <span class="meta-price">₱{{ book.price }}</span>
+                    </div>
+                    <span class="badge-genre">{{ book.desc }}</span>
+                </div>
+                <div class="book-actions">
+                    <button class="btn btn-edit" (click)="editBook(book)">Edit</button>
+                    <button class="btn btn-remove" (click)="deleteBook(book.id)">Delete</button>
+                </div>
+            </div>
+            } @empty {
+            <div class="empty-state text-center">
+                <p>No book found in the archive.</p>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+
+<router-outlet />
